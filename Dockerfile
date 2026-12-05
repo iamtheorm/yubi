@@ -45,5 +45,7 @@ RUN make build
 
 EXPOSE 8000
 
-# Default one-command verification + 100k-bond benchmark execution (< 15s)
-CMD ["make", "run"]
+# By default runs the full verification + 100k-bond benchmark (`make run`) and exits 0
+# for automated evaluation. When SERVE_UI=1 (e.g. `make docker-run`), also starts the
+# Tenor web workstation on port 8000 after verification passes.
+CMD ["sh", "-c", "make run && if [ \"${SERVE_UI:-0}\" = \"1\" ]; then echo '[UI] Tenor live at http://127.0.0.1:8000'; exec .venv/bin/python -m uvicorn src.runner.server:app --host 0.0.0.0 --port 8000; fi"]

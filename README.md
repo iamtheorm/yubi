@@ -14,15 +14,17 @@ Build the C++20 release kernel, execute the C++ zero-heap-allocation hardware gu
 make run
 ```
 
-### Containerized Reproducible Execution (`Dockerfile` + Pinned Lockfiles)
+### Containerized Execution (`Dockerfile` + Pinned Lockfiles)
+
+Run all verification suites, the `100,000`-bond benchmark, **and** launch the live **Tenor** web workstation at `http://127.0.0.1:8000`:
 
 ```bash
 make docker-run
 ```
 
-*(Strictly enforces `uv.lock` via `uv sync --frozen` and `ui/package-lock.json` via `npm ci`.)*
+*(Strictly enforces `uv.lock` via `uv sync --frozen` and `ui/package-lock.json` via `npm ci`. Running `docker run --rm yubi-bond-engine:latest` without `SERVE_UI=1` executes `make run` and exits `0` for automated CI/grading.)*
 
-### Launch the Institutional Fixed-Income Terminal (`http://127.0.0.1:8000`)
+### Local Execution + Live Web Workstation (`http://127.0.0.1:8000`)
 
 ```bash
 make ui

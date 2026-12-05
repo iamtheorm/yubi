@@ -35,15 +35,16 @@ check-submission:
 ui-build:
 	PATH="$(dir $(NODE)):$$PATH" $(NODE) $(NPM) --prefix ui run build
 
-ui: build ui-build
-	@echo "[UI] Institutional Fixed-Income Terminal listening at http://127.0.0.1:8000"
+ui: build ui-build test bench
+	@echo "[UI] Tenor Fixed-Income Workstation listening at http://127.0.0.1:8000"
 	$(PYTHON) -m uvicorn src.runner.server:app --host 127.0.0.1 --port 8000 --reload
 
 docker-build:
 	docker build -t yubi-bond-engine:latest .
 
 docker-run: docker-build
-	docker run --rm yubi-bond-engine:latest
+	@echo "[DOCKER] Running full verification + benchmark, then serving Tenor at http://127.0.0.1:8000"
+	docker run --rm -p 8000:8000 -e SERVE_UI=1 yubi-bond-engine:latest
 
 clean:
 	rm -rf build ui/dist
