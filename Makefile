@@ -14,12 +14,12 @@ NPM    ?= $(shell command -v npm 2>/dev/null || echo /opt/homebrew/opt/node@24/b
 
 run: build ui-build test bench check-submission
 	@echo "[OK] End-to-end build (C++20 + UI), invariant verification, and 100k-bond benchmark completed."
-	@echo "[UI] Tenor Fixed-Income Workstation live at http://localhost:8000 (Ctrl+C to stop)"
-	@if [ -x .venv/bin/python ]; then \
-		.venv/bin/python -m uvicorn src.runner.server:app --host 0.0.0.0 --port 8000; \
-	else \
-		$(PYTHON) -m uvicorn src.runner.server:app --host 0.0.0.0 --port 8000; \
-	fi
+	@PY_BIN=$$([ -x .venv/bin/python ] && echo .venv/bin/python || echo "$(PYTHON)"); \
+	SERVE_PORT=$$("$$PY_BIN" -c 'import socket; s=socket.socket(); \
+		p=next(port for port in range(8000, 8100) if socket.socket().connect_ex(("127.0.0.1", port)) != 0); \
+		print(p)'); \
+	echo "[UI] Tenor Fixed-Income Workstation live at http://localhost:$$SERVE_PORT (Ctrl+C to stop)"; \
+	"$$PY_BIN" -m uvicorn src.runner.server:app --host 0.0.0.0 --port "$$SERVE_PORT"
 
 build:
 	$(CMAKE) -S . -B build -DCMAKE_BUILD_TYPE=Release
