@@ -2,7 +2,15 @@
 
 **Yubi Engineering Campus Challenge — Problem Statement 1**
 
-An institutional-grade, deterministic, zero-heap-allocation fixed-income valuation, yield-curve bootstrapping, analytical risk, and order-book price-elasticity engine built in **C++20**, verified with **Python (`pytest` + `hypothesis`)** over a zero-copy **C-ABI**, and paired with a three-zone **React + TypeScript** fixed-income terminal.
+An institutional-grade, deterministic, zero-heap-allocation fixed-income valuation, yield-curve bootstrapping, analytical risk, and order-book price-elasticity engine built in **C++20**, verified with **Python (`pytest` + `hypothesis`)** over a zero-copy **C-ABI**, and paired with a three-zone **React + TypeScript** fixed-income workstation (**Tenor**).
+
+---
+
+## Walkthrough Demo
+
+<video src="./assets/tenor-walkthrough.mp4" controls muted playsinline></video>
+
+*(If the inline player does not load in your viewer, [watch or download the Tenor walkthrough video](./assets/tenor-walkthrough.mp4).)*
 
 ---
 
