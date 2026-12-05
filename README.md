@@ -6,16 +6,19 @@ An institutional-grade, deterministic, zero-heap-allocation fixed-income valuati
 
 ---
 
-## One-Command Execution (`< 15s`)
+## One-Command Execution
 
-Build the **C++20 pricing engine and Tenor UI**, run all unit, property-based invariant (`Hypothesis`), and adversarial stress suites, execute the `100,000`-bond benchmark, and audit `SUBMISSION.md` in one command:
+Builds the **C++20 pricing engine** and **Tenor UI**, runs all unit, property-based (`Hypothesis`) invariant, and adversarial stress suites, executes the `100,000`-bond benchmark, audits `SUBMISSION.md`, and launches the live web workstation at **`http://localhost:8000`** in one command:
 
 ```bash
 make run
 ```
 
-> **Optional — Interactive Browser Workstation / Docker:**  
-> To also start the **Tenor** web server at `http://localhost:8000` after `make run` completes, run `make ui` (local) or `make docker-run` (pinned `Dockerfile` with `uv.lock` & `package-lock.json`).
+Or run the exact same end-to-end pipeline inside the strictly pinned Docker container (`uv.lock` + `package-lock.json`):
+
+```bash
+make docker-run
+```
 
 ---
 

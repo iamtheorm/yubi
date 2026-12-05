@@ -14,6 +14,8 @@ NPM    ?= $(shell command -v npm 2>/dev/null || echo /opt/homebrew/opt/node@24/b
 
 run: build ui-build test bench check-submission
 	@echo "[OK] End-to-end build (C++20 + UI), invariant verification, and 100k-bond benchmark completed."
+	@echo "[UI] Tenor Fixed-Income Workstation live at http://localhost:8000 (Ctrl+C to stop)"
+	$(PYTHON) -m uvicorn src.runner.server:app --host 0.0.0.0 --port 8000
 
 build:
 	$(CMAKE) -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -49,8 +51,8 @@ docker-build:
 	docker build -t yubi-bond-engine:latest .
 
 docker-run: docker-build
-	@echo "[DOCKER] Running full verification + benchmark, then serving Tenor at http://127.0.0.1:8000"
-	docker run --rm -p 8000:8000 -e SERVE_UI=1 yubi-bond-engine:latest
+	@echo "[DOCKER] Building & verifying everything, then serving Tenor at http://localhost:8000"
+	docker run --rm -p 8000:8000 yubi-bond-engine:latest
 
 clean:
 	rm -rf build ui/dist
