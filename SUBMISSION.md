@@ -2,7 +2,7 @@
 **Candidate Name:** Ritik Mishra  
 **Institution & Roll Identifier:** VIT | 23BCE10850  
 **GitHub Repository Link:** https://github.com/iamtheorm/yubi  
-**Target Commit Hash:** `c6cd9d2a622712ba9912015f113b27c5e2fa3915`  
+**Target Commit Hash:** `fa21642a1122a3d9831c33493b811caf07bf6ad1`  
 
 ### 1. Problem Definition
 Institutional fixed-income desks require a strictly deterministic, high-throughput valuation engine capable of pricing diverse debt instruments—sovereign G-Secs, corporate NCDs, zero-coupon strips, amortizing/step-up structures, and FRNs—under exact term-sheet conventions, bootstrapped market curves, and order-book demand elasticity without floating-point drift, solver divergence, or heap-allocation jitter.
