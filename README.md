@@ -7,10 +7,7 @@ An institutional-grade, deterministic, zero-heap-allocation fixed-income valuati
 ---
 
 ## Walkthrough Demo
-
-<video src="./assets/tenor-walkthrough.mp4" controls muted playsinline></video>
-
-*(If the inline player does not load in your viewer, [watch or download the Tenor walkthrough video](./assets/tenor-walkthrough.mp4).)*
+https://github.com/user-attachments/assets/9e5f63dc-9a4d-4324-b697-aa4ec770bb77
 
 ---
 
