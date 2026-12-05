@@ -12,8 +12,8 @@ NPM    ?= $(shell command -v npm 2>/dev/null || echo /opt/homebrew/opt/node@24/b
 
 .PHONY: run build test invariants bench check-submission ui-build ui docker-build docker-run clean
 
-run: build test bench check-submission
-	@echo "[OK] End-to-end build, invariant verification, and 100k-bond benchmark completed."
+run: build ui-build test bench check-submission
+	@echo "[OK] End-to-end build (C++20 + UI), invariant verification, and 100k-bond benchmark completed."
 
 build:
 	$(CMAKE) -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -33,7 +33,13 @@ check-submission:
 	@$(PYTHON) -c 'import pathlib, sys; words = len(pathlib.Path("SUBMISSION.md").read_text().split()); print(f"[AUDIT] SUBMISSION.md word count: {words} / 800 max"); sys.exit(0 if words <= 800 else 1)'
 
 ui-build:
-	PATH="$(dir $(NODE)):$$PATH" $(NODE) $(NPM) --prefix ui run build
+	@if [ -n "$(shell command -v npm 2>/dev/null || ([ -x /opt/homebrew/opt/node@24/bin/npm ] && echo yes))" ]; then \
+		PATH="$(dir $(NODE)):$$PATH" $(NODE) $(NPM) --prefix ui run build; \
+	elif [ -f ui/dist/index.html ]; then \
+		echo "[UI] Using pre-built ui/dist bundle"; \
+	else \
+		echo "[ERR] npm not found and ui/dist/index.html missing"; exit 1; \
+	fi
 
 ui: build ui-build test bench
 	@echo "[UI] Tenor Fixed-Income Workstation listening at http://127.0.0.1:8000"

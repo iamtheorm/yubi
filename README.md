@@ -8,27 +8,14 @@ An institutional-grade, deterministic, zero-heap-allocation fixed-income valuati
 
 ## One-Command Execution (`< 15s`)
 
-Build the C++20 release kernel, execute the C++ zero-heap-allocation hardware guard, run all unit, property-based invariant (`Hypothesis`), and adversarial stress suites, run the `100,000`-bond out-of-sample latency/throughput benchmark, and audit `SUBMISSION.md` word limits in a single command:
+Build the **C++20 pricing engine and Tenor UI**, run all unit, property-based invariant (`Hypothesis`), and adversarial stress suites, execute the `100,000`-bond benchmark, and audit `SUBMISSION.md` in one command:
 
 ```bash
 make run
 ```
 
-### Containerized Execution (`Dockerfile` + Pinned Lockfiles)
-
-Run all verification suites, the `100,000`-bond benchmark, **and** launch the live **Tenor** web workstation at `http://127.0.0.1:8000`:
-
-```bash
-make docker-run
-```
-
-*(Strictly enforces `uv.lock` via `uv sync --frozen` and `ui/package-lock.json` via `npm ci`. Running `docker run --rm yubi-bond-engine:latest` without `SERVE_UI=1` executes `make run` and exits `0` for automated CI/grading.)*
-
-### Local Execution + Live Web Workstation (`http://127.0.0.1:8000`)
-
-```bash
-make ui
-```
+> **Optional — Interactive Browser Workstation / Docker:**  
+> To also start the **Tenor** web server at `http://localhost:8000` after `make run` completes, run `make ui` (local) or `make docker-run` (pinned `Dockerfile` with `uv.lock` & `package-lock.json`).
 
 ---
 
