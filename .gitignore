@@ -1,0 +1,30 @@
+# Build & compilation artifacts
+target/
+build/
+dist/
+*.o
+*.so
+*.dylib
+*.a
+
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend / Node
+ui/node_modules/
+ui/dist/
+ui/.vite/
+*.tsbuildinfo
+node_modules/
+
+# OS & editor files
+.DS_Store
+*.swp
+.env
+.env.local
